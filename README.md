@@ -38,9 +38,9 @@ target 'MHAdSDKDemo' do
   # MH 广告 SDK
   pod 'MHAdSDK', '~> 1.4.5'
   # ToBid 广告聚合 SDK
-  pod 'ToBid-iOS'
+  pod 'ToBid-iOS-RC', '5.7.4'
   # MHAdSDK-ToBid 适配器
-  pod 'MHAdSDK-ToBidAdapter', '~> 1.0.1'
+  pod 'MHAdSDK-ToBidAdapter', '~> 1.0.2'
 end
 ```
 
