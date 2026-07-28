@@ -57,9 +57,9 @@
 
 @property (nonatomic, strong) MHNativeAd *nativeAd;
 @property (nonatomic, strong) MHNativeAdModel *nativeAdModel;
+@property (nonatomic, strong) UIView *cachedMediaView;
 @property (nonatomic, strong) MHNativeAdView *registeredAdView;
 @property (nonatomic, strong) UIImageView *mainImageView;
-@property (nonatomic, strong) UIImageView *adLogoImageView;
 @property (nonatomic, strong) UIButton *innerDislikeBtn;
 
 - (instancetype)initWithNativeAd:(MHNativeAd *)nativeAd nativeAdModel:(MHNativeAdModel *)nativeAdModel;
@@ -76,18 +76,17 @@
         _mainImageView = [[UIImageView alloc] initWithFrame:CGRectZero];
         _mainImageView.contentMode = UIViewContentModeScaleAspectFill;
         _mainImageView.clipsToBounds = YES;
-        _adLogoImageView = [[UIImageView alloc] initWithImage:[nativeAdModel getAdLogoDrawableRes]];
         _innerDislikeBtn = [UIButton buttonWithType:UIButtonTypeCustom];
     }
     return self;
 }
 
 - (UIView *)mediaView {
-    return self.registeredAdView;
+    return self.cachedMediaView;
 }
 
 - (UIView *)adLogoView {
-    return self.adLogoImageView;
+    return nil;
 }
 
 - (UIButton *)dislikeBtn {
@@ -147,6 +146,7 @@
     [self.nativeAd unregisterView];
     [self.registeredAdView removeFromSuperview];
     self.registeredAdView = nil;
+    self.cachedMediaView = nil;
 }
 
 - (void)setPlaceholderImage:(UIImage *)placeholderImage {
@@ -174,9 +174,6 @@
 - (void)nativeAdDidLoad:(MHNativeAd *)nativeAd
             placementID:(NSString *)placementID
          nativeAdModels:(NSArray<MHNativeAdModel *> *)nativeAdModels {
-    NSLog(@"[WM4MH] %@ count=%lu", NSStringFromSelector(_cmd), (unsigned long)nativeAdModels.count);
-
-    
     
     if (nativeAdModels.count == 0) {
         self.isReady = NO;
@@ -188,7 +185,6 @@
     }
 
     NSInteger ecpm = nativeAdModels.firstObject.ecpm;
-    NSLog(@"[WM4MH] native ad ecpm: %ld", ecpm);
     [self.bridge nativeAd:self.adapter didAdServerResponseWithExt:@{
         WindMillConstant.ECPM: [NSString stringWithFormat:@"%ld", (long)ecpm]
     }];
@@ -206,13 +202,6 @@
         AWMMediatedNativeAd *mediatedAd = [[AWMMediatedNativeAd alloc] initWithData:data
                                                                        viewCreator:viewCreator
                                                                            originAd:model];
-        NSLog(@"================ LOAD ================");
-        NSLog(@"model          : %p", model);
-        NSLog(@"mediatedAd     : %p", mediatedAd);
-        NSLog(@"origin         : %p", mediatedAd.originMediatedNativeAd);
-        NSLog(@"viewCreator    : %p", viewCreator);
-        NSLog(@"nativeAd       : %p", nativeAd);
-        NSLog(@"======================================");
         [self.modelToMediatedAd setObject:mediatedAd forKey:model];
         [mediatedAds addObject:mediatedAd];
     }
@@ -220,10 +209,7 @@
     self.isReady = YES;
     [self.bridge nativeAd:self.adapter didLoadWithNativeAds:mediatedAds];
     
-    NSLog(@"============= LOAD =============");
-    NSLog(@"bridge  : %p", self.bridge);
-    NSLog(@"adapter : %p", self.adapter);
-    NSLog(@"================================");
+
 }
 
 // 广告获取出现错误

@@ -42,14 +42,19 @@
     self.rewardedVideoAd = [[MHRewardedVideoAd alloc] initWithPlacementID:placementId];
     self.rewardedVideoAd.delegate = self.listener;
 
-    // 优先从 bridge.adRequest.options 读取静音，其次 parameter.extra
-    NSDictionary *requestOptions = [self.bridge adRequest].options;
+    // 优先从 bridge.adRequest.options 读取静音，其次 parameter.extra，都拿不到默认静音
+    NSDictionary *requestOptions = nil;
+    if ([(id)self.bridge respondsToSelector:@selector(adRequest)]) {
+        requestOptions = [self.bridge adRequest].options;
+    }
     NSString *muteStr = requestOptions[@"MHIsMuted"];
     NSNumber *extraMuted = [parameter.extra objectForKey:@"MHIsMuted"];
     if (muteStr) {
         self.rewardedVideoAd.isMuted = [muteStr boolValue];
     } else if (extraMuted) {
         self.rewardedVideoAd.isMuted = [extraMuted boolValue];
+    } else {
+        self.rewardedVideoAd.isMuted = YES;
     }
 
     [self.rewardedVideoAd loadAd];

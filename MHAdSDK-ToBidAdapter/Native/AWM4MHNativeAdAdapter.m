@@ -48,25 +48,31 @@ static __weak AWM4MHNativeAdAdapter *_sharedInstance = nil;
     self.listener.parameter = parameter;
 
     self.nativeAd = [[MHNativeAd alloc] initWithPlacementID:placementId];
-    // 优先从 bridge.adRequest.options 读取静音，其次 parameter.extra
-    NSDictionary *requestOptions = [self.bridge adRequest].options;
+    // 优先从 bridge.adRequest.options 读取静音，其次 parameter.extra，都拿不到默认静音
+    NSDictionary *requestOptions = nil;
+    if ([(id)self.bridge respondsToSelector:@selector(adRequest)]) {
+        requestOptions = [self.bridge adRequest].options;
+    }
     NSString *muteStr = requestOptions[@"MHIsMuted"];
     NSNumber *extraMuted = [parameter.extra objectForKey:@"MHIsMuted"];
     if (muteStr) {
         self.nativeAd.isMuted = [muteStr boolValue];
     } else if (extraMuted) {
         self.nativeAd.isMuted = [extraMuted boolValue];
+    } else {
+        self.nativeAd.isMuted = YES;
     }
-//    self.nativeAd.isMuted = NO;
     self.nativeAd.delegate = self.listener;
 
-    // 优先从 bridge.adRequest.options 读取自动播放，其次 parameter.extra
+    // 优先从 bridge.adRequest.options 读取自动播放，其次 parameter.extra，都拿不到默认关闭
     NSString *autoPlayStr = requestOptions[@"MHAutoPlayMobileNetwork"];
     NSNumber *extraAutoPlay = [parameter.extra objectForKey:@"MHAutoPlayMobileNetwork"];
     if (autoPlayStr) {
         [self.nativeAd updateAutoPlay:[autoPlayStr boolValue]];
     } else if (extraAutoPlay) {
         [self.nativeAd updateAutoPlay:[extraAutoPlay boolValue]];
+    } else {
+        [self.nativeAd updateAutoPlay:NO];
     }
 
     NSNumber *loadCount = [parameter.extra objectForKey:WindMillConstant.LoadAdCount];
