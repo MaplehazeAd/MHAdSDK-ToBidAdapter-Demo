@@ -20,8 +20,8 @@ Pod::Spec.new do |s|
   s.source_files = 'MHAdSDK-ToBidAdapter/**/*.{h,m}'
   s.public_header_files = 'MHAdSDK-ToBidAdapter/**/*.h'
 
-  s.dependency 'MHAdSDK', '~> 1.4.5'
-  s.dependency 'ToBid-iOS-RC', '~> 5.7.4'
+  s.dependency 'MHAdSDK'
+  s.dependency 'ToBid-iOS-RC'
 
   s.frameworks   = 'UIKit', 'Foundation'
 end

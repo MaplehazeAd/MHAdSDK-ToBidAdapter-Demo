@@ -14,11 +14,10 @@ target 'MHAdSDKDemo' do
   pod 'MHAdSDK', '~> 1.4.5'
 
   #核心库,必须添加
-  pod 'ToBid-iOS-RC', '5.7.4'
+  pod 'ToBid-iOS-RC', '5.10.0'
 
   # 本地适配器
-  pod 'MHAdSDK-ToBidAdapter', :path => './'
-  #pod 'MHAdSDK-ToBidAdapter', '~> 1.0.1'
+  pod 'MHAdSDK-ToBidAdapter', '~> 1.0.3'
 
 end
 
