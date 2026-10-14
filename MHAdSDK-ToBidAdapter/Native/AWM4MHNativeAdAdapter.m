@@ -95,7 +95,7 @@ static __weak AWM4MHNativeAdAdapter *_sharedInstance = nil;
         if (result.win) {
             [model sendWinNotification:(NSInteger)result.winnerPrice];
         } else {
-            [model sendLossNotification:0];
+            [model sendLossNotification:0 reason:MHBiddingLossReasonLowPrice];
         }
     }
 }

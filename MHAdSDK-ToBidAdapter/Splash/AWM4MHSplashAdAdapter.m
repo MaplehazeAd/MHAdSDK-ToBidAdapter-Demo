@@ -80,7 +80,7 @@
     if (result.win) {
         [self.splashAd sendWinNotification:(NSInteger)result.winnerPrice];
     } else {
-        [self.splashAd sendLossNotification:0];
+        [self.splashAd sendLossNotification:0 reason:MHBiddingLossReasonLowPrice];
     }
 }
 

@@ -80,7 +80,7 @@
     if (result.win) {
         [self.rewardedVideoAd sendWinNotification:(NSInteger)result.winnerPrice];
     } else {
-        [self.rewardedVideoAd sendLossNotification:0];
+        [self.rewardedVideoAd sendLossNotification:0 reason:MHBiddingLossReasonLowPrice];
     }
 }
 
