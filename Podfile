@@ -11,13 +11,13 @@ target 'MHAdSDKDemo' do
   # ----- -----
   # 必须 - MH 广告SDK
   #推荐通过远程cocoapods方式直接接入。
-  pod 'MHAdSDK', '~> 1.4.5'
+  pod 'MHAdSDK', '~> 1.4.8.1'
 
   #核心库,必须添加
   pod 'ToBid-iOS-RC', '5.10.0'
 
   # 本地适配器
-  pod 'MHAdSDK-ToBidAdapter', '~> 1.0.3'
+  pod 'MHAdSDK-ToBidAdapter', '~> 1.0.5'
 
 end
 

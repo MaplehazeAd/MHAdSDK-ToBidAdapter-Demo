@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'MHAdSDK-ToBidAdapter'
-  s.version      = '1.0.4'
+  s.version      = '1.0.5'
   s.summary      = 'ToBid (WindMill) custom adapter for MHAdSDK.'
   s.description  = <<-DESC
     MHAdSDK-ToBidAdapter 是 MHAdSDK 的 ToBid 聚合平台自定义适配器，
@@ -20,7 +20,7 @@ Pod::Spec.new do |s|
   s.source_files = 'MHAdSDK-ToBidAdapter/**/*.{h,m}'
   s.public_header_files = 'MHAdSDK-ToBidAdapter/**/*.h'
 
-  s.dependency 'MHAdSDK', '>= 1.4.7'
+  s.dependency 'MHAdSDK', '>= 1.4.8.1'
   s.dependency 'ToBid-iOS-RC', '>= 5.10.0'
 
   s.frameworks   = 'UIKit', 'Foundation'

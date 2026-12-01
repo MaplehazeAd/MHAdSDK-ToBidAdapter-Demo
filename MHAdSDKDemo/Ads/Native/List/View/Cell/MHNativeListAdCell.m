@@ -113,7 +113,7 @@
     }
 
     // 调用 showInViews，clickableViewsArray 需要包一层数组
-    [self.nativeAd showInViews:@[self.nativeAdView.adView]
+    [self.nativeAd registerContainers:@[self.nativeAdView.adView]
         withClickableViewsArray:@[clickableViews]];
 }
 

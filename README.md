@@ -219,7 +219,7 @@ self.nativeAdView.descriptionLabel.text = model.description;
 self.nativeAdView.adView.nativeAdModel = model;
 
 // 注册曝光和点击
-[self.nativeAd showInViews:@[self.nativeAdView.adView]
+[self.nativeAd registerContainers:@[self.nativeAdView.adView]
     withClickableViewsArray:@[@[self.nativeAdView.adButton]]];
 ```
 
