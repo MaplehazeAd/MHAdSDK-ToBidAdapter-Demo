@@ -136,7 +136,7 @@
 
     adView.nativeAdModel = self.nativeAdModel;
     NSArray<UIView *> *validClickableViews = clickableViews.count > 0 ? clickableViews : @[containerView];
-    BOOL success = [self.nativeAd showInViews:@[adView] withClickableViewsArray:@[validClickableViews]];
+    BOOL success = [self.nativeAd registerContainers:@[adView] withClickableViewsArray:@[validClickableViews]];
     if (!success) {
         NSLog(@"[WM4MH] native registerContainer failed model=%p", self.nativeAdModel);
     }
